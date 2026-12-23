@@ -284,9 +284,9 @@ function render(air,wx,fc,afc){
   if(hours.length){
     const vals=hours.map(x=>Math.round(x.components.pm2_5));
     const max=Math.max(...vals,15);
-    // 해가 있는 7~20시 중 2시간 평균이 가장 낮은 구간
+    // 7~19시 사이(시작 7~17시) 중 2시간 평균이 가장 낮은 구간
     let best=-1,bestAvg=1e9;
-    for(let i=0;i<hours.length-1;i++){const h=new Date(hours[i].dt*1000).getHours();if(h<7||h>19)continue;const a=(vals[i]+vals[i+1])/2;if(a<bestAvg){bestAvg=a;best=i;}}
+    for(let i=0;i<hours.length-1;i++){const h=new Date(hours[i].dt*1000).getHours();if(h<7||h>17)continue;const a=(vals[i]+vals[i+1])/2;if(a<bestAvg){bestAvg=a;best=i;}}
     setHtml('timeline',hours.map((x,i)=>{const v=vals[i];const gg=g25(v);const d=new Date(x.dt*1000);return `<div class="tl-col" title="${hh(d)} 초미세먼지 ${v}㎍/㎥"><span class="tl-val">${v}</span><div class="tl-bar${(i===best||i===best+1)?' best':''}" style="height:${Math.max(6,v/max*100)}%;background:${COLOR[gg]}"></div><span class="tl-time">${i===0?'지금':hh(d)}</span></div>`;}).join(''));
     if(best>=0){const s=new Date(hours[best].dt*1000).getHours();bestTxt=`${s}시 ~ ${s+2}시`;bestDesc=`앞으로 12시간 중 낮 시간대에 초미세먼지가 가장 낮을 것으로 예측되는 구간이에요(평균 약 ${Math.round(bestAvg)}㎍/㎥).`;}
     else{bestTxt='내일 낮';bestDesc='오늘은 남은 낮 시간이 짧아요. 밤에는 바람이 약해 먼지가 낮게 깔리기 쉬우니, 급하지 않은 외출은 내일 낮 수치를 보고 정해 보세요.';}

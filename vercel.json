@@ -1,12 +1,10 @@
 {
-  "rewrites": [
+  "cleanUrls": false,
+  "trailingSlash": false,
+  "headers": [
     {
-      "source": "/api/air/:path*",
-      "destination": "https://apis.data.go.kr/B552584/ArpltnInforInqireSvc/:path*"
-    },
-    {
-      "source": "/api/weather/:path*",
-      "destination": "https://apis.data.go.kr/1360000/VilageFcstInfoService_2.0/:path*"
+      "source": "/assets/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600" }]
     }
   ]
 }
